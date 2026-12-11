@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>化学式暗記トレーニング</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <div class="logo-icon">⚗</div>
+    <div>
+      <h1>化学式 <span>暗記トレーニング</span></h1>
+      <p>CHEMISTRY TRAINING SYSTEM</p>
+    </div>
+  </div>
+  <div class="header-tag">CHEMISTRY QUIZ</div>
+</header>
+
+<main class="container">
+
+  <!-- ホーム画面 -->
+  <section id="homeScreen" class="home-screen">
+
+    <div class="home-heading">
+      <div class="eyebrow">LEARNING SYSTEM</div>
+      <h2>化学式をマスターしよう。</h2>
+      <p>原子を組み合わせて、正しい化学式を完成させましょう。</p>
+    </div>
+
+    <div class="nickname-area">
+      <label for="nicknameInput">参加者ニックネーム</label>
+      <div class="nickname-input-row">
+        <input
+          id="nicknameInput"
+          type="text"
+          maxlength="20"
+          placeholder="ニックネームを入力"
+          autocomplete="nickname"
+        >
+        <button id="saveNicknameButton">保存</button>
+      </div>
+      <p id="nicknameMessage">ランキングに表示される名前です（20文字以内）。</p>
+    </div>
+
+    <div class="home-cards">
+
+      <button id="startTestButton" class="home-card">
+        <div class="home-card-icon">◷</div>
+        <div class="home-card-title">時間計測テスト</div>
+        <div class="home-card-description">
+          全23問・ランダム出題<br>
+          間違えると20秒加算
+        </div>
+        <div class="home-card-action">テストを開始する →</div>
+      </button>
+
+      <button id="startReviewButton" class="home-card">
+        <div class="home-card-icon">↻</div>
+        <div class="home-card-title">間違えた問題の復習</div>
+        <div class="home-card-description">
+          過去に間違えた問題を再出題<br>
+          苦手な化学式を克服
+        </div>
+        <div class="home-card-action">復習を開始する →</div>
+        <span id="reviewCount" class="review-count">0問</span>
+      </button>
+
+    </div>
+
+    <!-- ランキング -->
+    <section class="ranking-section">
+      <div class="ranking-heading">
+        <div>
+          <div class="eyebrow">WORLD RANKING</div>
+          <h2>参加者ランキング</h2>
+          <p>全23問のテスト記録・合計タイム順</p>
+        </div>
+        <button id="refreshRankingButton" class="refresh-button">
+          ↻ 更新
+        </button>
+      </div>
+
+      <div id="rankingStatus" class="ranking-status">
+        ランキングを読み込んでいます...
+      </div>
+
+      <div class="ranking-table-wrap">
+        <table class="ranking-table">
+          <thead>
+            <tr>
+              <th>順位</th>
+              <th>ニックネーム</th>
+              <th>正解数</th>
+              <th>合計タイム</th>
+              <th>日付</th>
+            </tr>
+          </thead>
+          <tbody id="rankingBody"></tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <div class="home-note">
+      <span>23 QUESTIONS</span>
+      <span>18 ELEMENTS</span>
+      <span>CHEMISTRY</span>
+    </div>
+
+  </section>
+
+  <!-- テスト画面 -->
+  <section id="quizScreen" hidden>
+
+    <div class="quiz-top">
+      <button id="homeButton" class="home-button">← ホーム</button>
+
+      <div class="quiz-mode-label" id="modeLabel">
+        TIME ATTACK
+      </div>
+
+      <div class="timer-panel">
+        <div class="timer-item">
+          <span>経過時間</span>
+          <strong id="elapsedTime">00:00</strong>
+        </div>
+        <div class="timer-item penalty-item">
+          <span>ペナルティ</span>
+          <strong id="penaltyTime">+00:00</strong>
+        </div>
+        <div class="timer-item total-item">
+          <span>合計タイム</span>
+          <strong id="totalTime">00:00</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-area">
+      <div class="progress-info">
+        <span>PROGRESS</span>
+        <strong id="progressText">1 / 23 問</strong>
+      </div>
+      <div class="progress-track">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+    </div>
+
+    <section class="answer-panel">
+
+      <div class="problem-area">
+        <div class="section-label">
+          <span class="label-dot"></span>
+          QUESTION
+        </div>
+
+        <div class="question-title">
+          <h2 id="questionName">水素</h2>
+          <span>の化学式を入力してください。</span>
+        </div>
+
+        <div id="answerDisplay" class="answer-display">
+          <span class="placeholder">原子ボタンを押して化学式を組み立ててください</span>
+        </div>
+
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+      </div>
+
+      <div class="keyboard-area">
+
+        <div class="keyboard-heading">
+          <div class="section-label">⚛ ELEMENT KEYBOARD</div>
+          <span class="keyboard-description">原子を選択してください</span>
+        </div>
+
+        <div id="atomKeyboard" class="atom-keyboard"></div>
+
+        <div class="number-heading">
+          <div class="section-label">NUMBER</div>
+          <span class="keyboard-description">直前の原子の個数</span>
+        </div>
+
+        <div id="numberKeyboard" class="number-keyboard"></div>
+
+        <div class="editing-controls">
+          <button id="backspaceButton" class="edit-button">⌫ 1文字削除</button>
+          <button id="clearButton" class="edit-button">全消去</button>
+        </div>
+
+      </div>
+
+      <div class="action-area">
+        <button id="skipButton" class="skip-button">スキップ</button>
+        <button id="submitButton" class="submit-button">✓ 解答する</button>
+      </div>
+
+    </section>
+  </section>
+
+  <!-- 結果画面 -->
+  <section id="resultScreen" class="result-screen" hidden>
+
+    <div class="result-header">
+      <div class="eyebrow">TEST COMPLETED</div>
+      <h2 id="resultTitle">テスト終了</h2>
+      <p id="resultDescription">お疲れさまでした。</p>
+    </div>
+
+    <div class="result-summary">
+      <div class="result-box">
+        <span>正解数</span>
+        <strong id="score">0 / 23</strong>
+      </div>
+      <div class="result-box">
+        <span>正答率</span>
+        <strong id="accuracy">0%</strong>
+      </div>
+      <div class="result-box">
+        <span>合計タイム</span>
+        <strong id="finalTime">00:00</strong>
+      </div>
+    </div>
+
+    <div class="time-breakdown">
+      <div>
+        <span>実測時間</span>
+        <strong id="finalElapsed">00:00</strong>
+      </div>
+      <div>
+        <span>ペナルティ</span>
+        <strong id="finalPenalty">+00:00</strong>
+      </div>
+    </div>
+
+    <div id="submissionStatus" class="submission-status"></div>
+
+    <div class="result-details">
+      <h3>解答結果</h3>
+      <div id="resultList" class="result-list"></div>
+    </div>
+
+    <div class="result-actions">
+      <button id="retryButton" class="submit-button">もう一度テストする</button>
+      <button id="reviewFromResultButton" class="review-button">
+        間違えた問題を復習する
+      </button>
+      <button id="backHomeButton" class="edit-button">ホームに戻る</button>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>CHEMISTRY TRAINING SYSTEM</footer>
+
+<!-- Supabase JavaScriptライブラリ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
